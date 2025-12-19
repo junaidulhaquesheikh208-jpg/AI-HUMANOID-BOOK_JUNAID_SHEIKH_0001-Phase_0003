@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physical AI Handbook 🌈</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rainbow-1: #FF6B6B;
+            --rainbow-2: #FFA726;
+            --rainbow-3: #FFD93D;
+            --rainbow-4: #6BCF7F;
+            --rainbow-5: #4D96FF;
+            --rainbow-6: #9D4EDD;
+            --rainbow-7: #FF66D8;
+            --dark-bg: #1a1a2e;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #333;
+            --text-light: #fff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Theme Variations */
+        body.dark-theme {
+            --card-bg: rgba(30, 30, 46, 0.95);
+            --text-dark: #f0f0f0;
+            background: linear-gradient(135deg, #0a0a0f, #0d0d1a, #070711);
+        }
+
+        body.light-theme {
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --text-dark: #222;
+            background: linear-gradient(135deg, #f5f7fa, #e4e8f0, #d5dbe8);
+        }
+
+        /* Animated Background */
+        .rainbow-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.3;
+            background: 
+                radial-gradient(circle at 20% 80%, var(--rainbow-1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 20%, var(--rainbow-2) 0%, transparent 20%),
+                radial-gradient(circle at 40% 40%, var(--rainbow-3) 0%, transparent 30%),
+                radial-gradient(circle at 60% 60%, var(--rainbow-4) 0%, transparent 30%);
+            animation: float 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, -30px) rotate(1deg); }
+            100% { transform: translate(30px, 30px) rotate(-1deg); }
+        }
+
+        /* Header with Rainbow Gradient */
+        header {
+            background: linear-gradient(90deg, 
+                var(--rainbow-1), 
+                var(--rainbow-2), 
+                var(--rainbow-3), 
+                var(--rainbow-4), 
+                var(--rainbow-5), 
+                var(--rainbow-6),
+                var(--rainbow-7));
+            background-size: 400% 400%;
+            animation: rainbowShift 8s ease infinite;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid white;
+        }
+
+        @keyframes rainbowShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, 
+                var(--rainbow-1), 
+                var(--rainbow-2), 
+                var(--rainbow-3), 
+                var(--rainbow-4), 
+                var(--rainbow-5), 
+                var(--rainbow-6),
+                var(--rainbow-7));
+            animation: rainbowShift 6s ease infinite reverse;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            color: white;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Controls Container */
+        .controls-container {
+            max-width: 1400px;
+            margin: 1rem auto;
+            padding: 0 1rem;
+        }
+
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 15px;
+            border: 2px solid transparent;
+            border-image: linear-gradient(90deg, var(--rainbow-4), var(--rainbow-5)) 1;
+        }
+
+        .progress-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        #progressText {
+            font-weight: bold;
+            color: var(--rainbow-5);
+            white-space: nowrap;
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 10px;
+            background: #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        #progressBar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--rainbow-4), var(--rainbow-5));
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .controls-right {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Search & Controls */
+        .search-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px 20px;
+            padding-left: 45px;
+            border-radius: 25px;
+            border: 2px solid var(--rainbow-5);
+            outline: none;
+            font-size: 1rem;
+            background: var(--card-bg);
+            color: var(--text-dark);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--rainbow-5);
+        }
+
+        .control-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            font-size: 0.95rem;
+        }
+
+        .search-btn {
+            background: linear-gradient(90deg, var(--rainbow-4), var(--rainbow-5));
+            color: white;
+        }
+
+        .bookmarks-btn {
+            background: linear-gradient(90deg, var(--rainbow-6), var(--rainbow-7));
+            color: white;
+        }
+
+        .font-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .font-btn {
+            padding: 8px 15px;
+            border: 1px solid var(--rainbow-5);
+            border-radius: 20px;
+            background: var(--card-bg);
+            color: var(--text-dark);
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .font-btn:hover {
+            background: var(--rainbow-5);
+            color: white;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto 2rem;
+            padding: 0 1rem;
+            gap: 2rem;
+        }
+
+        /* Rainbow Navigation */
+        nav {
+            flex: 0 0 320px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, 
+                var(--rainbow-1), 
+                var(--rainbow-2), 
+                var(--rainbow-3), 
+                var(--rainbow-4), 
+                var(--rainbow-5), 
+                var(--rainbow-6),
+                var(--rainbow-7));
+            border-radius: 23px;
+            z-index: -1;
+            animation: rainbowShift 10s ease infinite;
+        }
+
+        nav h2 {
+            color: var(--rainbow-6);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px dashed var(--rainbow-4);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav h2 i {
+            color: var(--rainbow-2);
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li {
+            margin-bottom: 0.8rem;
+            transition: transform 0.3s;
+        }
+
+        nav li:hover {
+            transform: translateX(10px);
+        }
+
+        nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1rem 1.2rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            transition: all 0.4s;
+            border-left: 5px solid;
+            font-weight: 500;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a:hover, nav a.active {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Different colors for each chapter link */
+        nav li:nth-child(1) a { border-color: var(--rainbow-1); }
+        nav li:nth-child(2) a { border-color: var(--rainbow-2); }
+        nav li:nth-child(3) a { border-color: var(--rainbow-3); }
+        nav li:nth-child(4) a { border-color: var(--rainbow-4); }
+        nav li:nth-child(5) a { border-color: var(--rainbow-5); }
+        nav li:nth-child(6) a { border-color: var(--rainbow-6); }
+        nav li:nth-child(7) a { border-color: var(--rainbow-7); }
+        nav li:nth-child(8) a { border-color: var(--rainbow-1); }
+        nav li:nth-child(9) a { border-color: var(--rainbow-2); }
+        nav li:nth-child(10) a { border-color: var(--rainbow-3); }
+
+        nav li:nth-child(1) a:hover { background: var(--rainbow-1); }
+        nav li:nth-child(2) a:hover { background: var(--rainbow-2); }
+        nav li:nth-child(3) a:hover { background: var(--rainbow-3); }
+        nav li:nth-child(4) a:hover { background: var(--rainbow-4); }
+        nav li:nth-child(5) a:hover { background: var(--rainbow-5); }
+        nav li:nth-child(6) a:hover { background: var(--rainbow-6); }
+        nav li:nth-child(7) a:hover { background: var(--rainbow-7); }
+        nav li:nth-child(8) a:hover { background: var(--rainbow-1); }
+        nav li:nth-child(9) a:hover { background: var(--rainbow-2); }
+        nav li:nth-child(10) a:hover { background: var(--rainbow-3); }
+
+        /* Main Content Area */
+        main {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            min-height: 600px;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        main::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(135deg, 
+                var(--rainbow-1), 
+                var(--rainbow-2), 
+                var(--rainbow-3), 
+                var(--rainbow-4), 
+                var(--rainbow-5), 
+                var(--rainbow-6),
+                var(--rainbow-7));
+            border-radius: 23px;
+            z-index: -1;
+            animation: rainbowShift 12s ease infinite;
+        }
+
+        #content {
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Content Styling */
+        #content h1 {
+            background: linear-gradient(90deg, var(--rainbow-1), var(--rainbow-5));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(90deg, var(--rainbow-1), var(--rainbow-5)) 1;
+            font-size: 2.5rem;
+        }
+
+        #content h2 {
+            color: var(--rainbow-3);
+            margin: 1.8rem 0 1rem 0;
+            padding-left: 10px;
+            border-left: 4px solid var(--rainbow-3);
+            font-size: 1.8rem;
+        }
+
+        #content h3 {
+            color: var(--rainbow-4);
+            margin: 1.5rem 0 0.8rem 0;
+            font-size: 1.4rem;
+        }
+
+        #content p {
+            margin-bottom: 1.2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        #content ul, #content ol {
+            margin-left: 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        #content li {
+            margin-bottom: 0.7rem;
+            padding-left: 0.5rem;
+        }
+
+        /* Colorful Cards */
+        .rainbow-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 6px solid;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .rainbow-card.red { border-color: var(--rainbow-1); }
+        .rainbow-card.orange { border-color: var(--rainbow-2); }
+        .rainbow-card.yellow { border-color: var(--rainbow-3); }
+        .rainbow-card.green { border-color: var(--rainbow-4); }
+        .rainbow-card.blue { border-color: var(--rainbow-5); }
+        .rainbow-card.purple { border-color: var(--rainbow-6); }
+        .rainbow-card.pink { border-color: var(--rainbow-7); }
+
+        /* Code Blocks with Rainbow Border */
+        .code-block {
+            background: #2d2d44;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            border: 2px solid;
+            border-image: linear-gradient(90deg, var(--rainbow-1), var(--rainbow-7)) 1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Chapter Navigation Buttons */
+        .chapter-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px dashed var(--rainbow-4);
+        }
+
+        .nav-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        #prevBtn {
+            background: linear-gradient(90deg, var(--rainbow-5), var(--rainbow-6));
+            color: white;
+        }
+
+        #nextBtn {
+            background: linear-gradient(90deg, var(--rainbow-2), var(--rainbow-3));
+            color: white;
+        }
+
+        #prevBtn:disabled, #nextBtn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Footer with Rainbow */
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 3rem;
+            background: linear-gradient(90deg, 
+                var(--rainbow-1), 
+                var(--rainbow-2), 
+                var(--rainbow-3), 
+                var(--rainbow-4), 
+                var(--rainbow-5), 
+                var(--rainbow-6),
+                var(--rainbow-7));
+            background-size: 400% 400%;
+            animation: rainbowShift 10s ease infinite;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, 
+                var(--rainbow-7), 
+                var(--rainbow-6), 
+                var(--rainbow-5), 
+                var(--rainbow-4), 
+                var(--rainbow-3), 
+                var(--rainbow-2),
+                var(--rainbow-1));
+            animation: rainbowShift 8s ease infinite reverse;
+        }
+
+        footer p {
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        /* Floating Elements */
+        .floating {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            opacity: 0.7;
+            z-index: -1;
+            animation: floatAround 15s infinite linear;
+        }
+
+        .floating:nth-child(1) {
+            top: 10%; left: 5%;
+            background: var(--rainbow-1);
+            animation-duration: 20s;
+        }
+        .floating:nth-child(2) {
+            top: 20%; right: 10%;
+            background: var(--rainbow-3);
+            animation-duration: 25s;
+        }
+        .floating:nth-child(3) {
+            bottom: 30%; left: 15%;
+            background: var(--rainbow-5);
+            animation-duration: 18s;
+        }
+        .floating:nth-child(4) {
+            bottom: 20%; right: 5%;
+            background: var(--rainbow-7);
+            animation-duration: 22s;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 50px) rotate(90deg); }
+            50% { transform: translate(50px, 100px) rotate(180deg); }
+            75% { transform: translate(-50px, 50px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        /* Bookmarks Panel */
+        #bookmarksPanel {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            z-index: 10001;
+            overflow-y: auto;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+        }
+
+        #bookmarksPanel::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, 
+                var(--rainbow-1), 
+                var(--rainbow-2), 
+                var(--rainbow-3), 
+                var(--rainbow-4), 
+                var(--rainbow-5), 
+                var(--rainbow-6),
+                var(--rainbow-7));
+            border-radius: 23px;
+            z-index: -1;
+            animation: rainbowShift 10s ease infinite;
+        }
+
+        .bookmarks-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed var(--rainbow-4);
+        }
+
+        .bookmarks-header h3 {
+            margin: 0;
+            color: var(--rainbow-6);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--rainbow-1);
+            transition: transform 0.3s;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .bookmark-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            border-left: 5px solid;
+            transition: all 0.3s;
+        }
+
+        .bookmark-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .bookmark-content {
+            flex: 1;
+        }
+
+        .bookmark-title {
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .bookmark-chapter {
+            font-size: 0.9rem;
+            color: var(--rainbow-5);
+        }
+
+        .remove-bookmark {
+            background: none;
+            border: none;
+            color: var(--rainbow-1);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .remove-bookmark:hover {
+            color: #ff0000;
+        }
+
+        #bookmarksOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 10000;
+            backdrop-filter: blur(3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            nav {
+                position: static;
+                width: 100%;
+            }
+            
+            header h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .container, .controls-container {
+                padding: 0 0.5rem;
+                gap: 1.5rem;
+            }
+            
+            main, nav {
+                padding: 1.5rem;
+            }
+            
+            .nav-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+            
+            .controls-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="rainbow-bg"></div>
+    
+    <!-- Floating Elements -->
+    <div class="floating"></div>
+    <div class="floating"></div>
+    <div class="floating"></div>
+    <div class="floating"></div>
+    
+    <header>
+        <h1><i class="fas fa-robot"></i> Physical AI Handbook 🌈</h1>
+        <p>The ultimate colorful guide to AI in the physical world - Where intelligence meets reality!</p>
+    </header>
+
+    <!-- Controls Bar -->
+    <div class="controls-container">
+        <div class="controls-bar">
+            <div class="progress-container">
+                <span id="progressText">Progress: 0%</span>
+                <div class="progress-bar">
+                    <div id="progressBar"></div>
+                </div>
+            </div>
+            <div class="controls-right">
+                <button id="bookmarkBtn" class="control-btn">
+                    <i class="fas fa-bookmark"></i> Bookmark
+                </button>
+                <select id="themeSelector" class="control-btn" style="background: var(--card-bg); color: var(--text-dark);">
+                    <option value="default">Default Theme</option>
+                    <option value="dark">Dark Theme</option>
+                    <option value="light">Light Theme</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search the handbook...">
+            </div>
+            <button id="searchButton" class="control-btn search-btn">
+                <i class="fas fa-search"></i> Search
+            </button>
+            <button id="bookmarksButton" class="control-btn bookmarks-btn">
+                <i class="fas fa-bookmark"></i> My Bookmarks
+            </button>
+        </div>
+
+        <div class="font-controls">
+            <button id="fontSizeSmaller" class="font-btn">A-</button>
+            <button id="fontSizeReset" class="font-btn">A</button>
+            <button id="fontSizeLarger" class="font-btn">A+</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <nav>
+            <h2><i class="fas fa-book-open"></i> Chapters</h2>
+            <ul>
+                <li><a href="#" onclick="loadChapter(0)" class="active"><i class="fas fa-home"></i> Introduction</a></li>
+                <li><a href="#" onclick="loadChapter(1)"><i class="fas fa-brain"></i> Chapter 1: Intro to Physical AI</a></li>
+                <li><a href="#" onclick="loadChapter(2)"><i class="fas fa-calculator"></i> Chapter 2: Math Foundations</a></li>
+                <li><a href="#" onclick="loadChapter(3)"><i class="fas fa-gamepad"></i> Chapter 3: Physics Simulation</a></li>
+                <li><a href="#" onclick="loadChapter(4)"><i class="fas fa-satellite-dish"></i> Chapter 4: Sensors & Robotics</a></li>
+                <li><a href="#" onclick="loadChapter(5)"><i class="fas fa-cogs"></i> Chapter 5: Control Systems</a></li>
+                <li><a href="#" onclick="loadChapter(6)"><i class="fas fa-industry"></i> Chapter 6: Industry Applications</a></li>
+                <li><a href="#" onclick="loadChapter(7)"><i class="fas fa-rocket"></i> Chapter 7: Future Trends</a></li>
+                <li><a href="#" onclick="loadChapter(8)"><i class="fas fa-tools"></i> Chapter 8: Practical Projects</a></li>
+                <li><a href="#" onclick="loadChapter(9)"><i class="fas fa-book"></i> Appendices & Resources</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <div id="content">
+                <h1><i class="fas fa-rainbow"></i> Welcome to Physical AI Handbook!</h1>
+                <p>This is the most colorful, vibrant guide to Physical AI you'll ever find! Get ready to explore the intersection of artificial intelligence and the physical world in a whole new way. 🌈</p>
+                
+                <div class="rainbow-card purple">
+                    <h3><i class="fas fa-lightbulb"></i> What is Physical AI?</h3>
+                    <p>Physical AI refers to artificial intelligence systems that interact with and operate in the physical world. Unlike purely digital AI, Physical AI must account for real-world constraints, physical laws, and the challenges of embodiment.</p>
+                </div>
+                
+                <div class="rainbow-card blue">
+                    <h3><i class="fas fa-users"></i> Who is this for?</h3>
+                    <p>This handbook is designed for:</p>
+                    <ul>
+                        <li><i class="fas fa-code" style="color: var(--rainbow-1);"></i> Engineers & developers working with AI and robotics</li>
+                        <li><i class="fas fa-flask" style="color: var(--rainbow-2);"></i> Researchers in physical AI and robotics</li>
+                        <li><i class="fas fa-briefcase" style="color: var(--rainbow-3);"></i> Technical managers evaluating Physical AI solutions</li>
+                        <li><i class="fas fa-graduation-cap" style="color: var(--rainbow-4);"></i> Students and educators in AI and robotics fields</li>
+                    </ul>
+                </div>
+                
+                <h2><i class="fas fa-palette"></i> Colorful Learning Experience</h2>
+                <p>Each chapter is designed with a unique color scheme to make learning more engaging and memorable. The rainbow design helps categorize different concepts and makes navigation intuitive.</p>
+                
+                <div class="rainbow-card green">
+                    <h3><i class="fas fa-gem"></i> What you'll find inside:</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                        <div style="background: linear-gradient(135deg, var(--rainbow-1), #ff8e8e); padding: 1rem; border-radius: 10px; color: white;">
+                            <i class="fas fa-code fa-2x"></i>
+                            <h4>Code Examples</h4>
+                        </div>
+                        <div style="background: linear-gradient(135deg, var(--rainbow-3), #ffe066); padding: 1rem; border-radius: 10px; color: #333;">
+                            <i class="fas fa-project-diagram fa-2x"></i>
+                            <h4>Practical Projects</h4>
+                        </div>
+                        <div style="background: linear-gradient(135deg, var(--rainbow-5), #66a3ff); padding: 1rem; border-radius: 10px; color: white;">
+                            <i class="fas fa-chart-line fa-2x"></i>
+                            <h4>Industry Applications</h4>
+                        </div>
+                        <div style="background: linear-gradient(135deg, var(--rainbow-7), #ff99e6); padding: 1rem; border-radius: 10px; color: white;">
+                            <i class="fas fa-cogs fa-2x"></i>
+                            <h4>Interactive Demos</h4>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="code-block">
+// Welcome to Physical AI Handbook!
+// Get ready for a colorful coding journey!
+
+const physicalAI = {
+    colors: ['#FF6B6B', '#FFA726', '#FFD93D', '#6BCF7F', '#4D96FF', '#9D4EDD', '#FF66D8'],
+    topics: ['Robotics', 'Simulation', 'Control Systems', 'Sensors', 'AI Algorithms'],
+    excitementLevel: 'MAXIMUM 🌈'
+};
+
+console.log("Let's explore Physical AI in style!");
+                </div>
+                
+                <p>Select a chapter from the colorful navigation menu to begin your journey!</p>
+            </div>
+            
+            <div class="chapter-navigation">
+                <button id="prevBtn" onclick="prevChapter()" disabled><i class="fas fa-arrow-left"></i> Previous Chapter</button>
+                <button id="nextBtn" onclick="nextChapter()">Next Chapter <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-heart" style="color: #ff6b6b;"></i> Physical AI Handbook &copy; 2026 | Made with Rainbow Colors! <i class="fas fa-heart" style="color: #ff66d8;"></i></p>
+        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.9;">Explore the colorful world of AI in physical systems!</p>
+    </footer>
+
+    <!-- Bookmarks Panel -->
+    <div id="bookmarksPanel">
+        <div class="bookmarks-header">
+            <h3><i class="fas fa-bookmark"></i> Your Bookmarks</h3>
+            <button class="close-btn" onclick="closeBookmarksPanel()">&times;</button>
+        </div>
+        <div id="bookmarksList">
+            <p style="text-align: center; padding: 20px; color: var(--rainbow-6);">No bookmarks yet</p>
+        </div>
+    </div>
+
+    <div id="bookmarksOverlay" onclick="closeBookmarksPanel()"></div>
+
+    <script>
+        // Chapter data
+        const chapters = [
+            {
+                title: "Introduction",
+                content: `
+                    <h1><i class="fas fa-rainbow"></i> Welcome to Physical AI Handbook!</h1>
+                    <p>This is the most colorful, vibrant guide to Physical AI you'll ever find! Get ready to explore the intersection of artificial intelligence and the physical world in a whole new way. 🌈</p>
+                    
+                    <div class="rainbow-card purple">
+                        <h3><i class="fas fa-lightbulb"></i> What is Physical AI?</h3>
+                        <p>Physical AI refers to artificial intelligence systems that interact with and operate in the physical world. Unlike purely digital AI, Physical AI must account for real-world constraints, physical laws, and the challenges of embodiment.</p>
+                    </div>
+                    
+                    <div class="rainbow-card blue">
+                        <h3><i class="fas fa-users"></i> Who is this for?</h3>
+                        <p>This handbook is designed for:</p>
+                        <ul>
+                            <li><i class="fas fa-code" style="color: var(--rainbow-1);"></i> Engineers & developers working with AI and robotics</li>
+                            <li><i class="fas fa-flask" style="color: var(--rainbow-2);"></i> Researchers in physical AI and robotics</li>
+                            <li><i class="fas fa-briefcase" style="color: var(--rainbow-3);"></i> Technical managers evaluating Physical AI solutions</li>
+                            <li><i class="fas fa-graduation-cap" style="color: var(--rainbow-4);"></i> Students and educators in AI and robotics fields</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rainbow-card green">
+                        <h3><i class="fas fa-gem"></i> What you'll find inside:</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <div style="background: linear-gradient(135deg, var(--rainbow-1), #ff8e8e); padding: 1rem; border-radius: 10px; color: white;">
+                                <i class="fas fa-code fa-2x"></i>
+                                <h4>Code Examples</h4>
+                            </div>
+                            <div style="background: linear-gradient(135deg, var(--rainbow-3), #ffe066); padding: 1rem; border-radius: 10px; color: #333;">
+                                <i class="fas fa-project-diagram fa-2x"></i>
+                                <h4>Practical Projects</h4>
+                            </div>
+                            <div style="background: linear-gradient(135deg, var(--rainbow-5), #66a3ff); padding: 1rem; border-radius: 10px; color: white;">
+                                <i class="fas fa-chart-line fa-2x"></i>
+                                <h4>Industry Applications</h4>
+                            </div>
+                            <div style="background: linear-gradient(135deg, var(--rainbow-7), #ff99e6); padding: 1rem; border-radius: 10px; color: white;">
+                                <i class="fas fa-cogs fa-2x"></i>
+                                <h4>Interactive Demos</h4>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="code-block">
+// Welcome to Physical AI Handbook!
+// Get ready for a colorful coding journey!
+
+const physicalAI = {
+    colors: ['#FF6B6B', '#FFA726', '#FFD93D', '#6BCF7F', '#4D96FF', '#9D4EDD', '#FF66D8'],
+    topics: ['Robotics', 'Simulation', 'Control Systems', 'Sensors', 'AI Algorithms'],
+    excitementLevel: 'MAXIMUM 🌈'
+};
+
+console.log("Let's explore Physical AI in style!");
+                    </div>
+                `
+            },
+            {
+                title: "Chapter 1: Introduction to Physical AI",
+                content: `
+                    <h1><i class="fas fa-brain"></i> Chapter 1: Introduction to Physical AI</h1>
+                    <p>Physical AI represents the convergence of artificial intelligence with the physical world. This chapter explores the fundamental concepts that bridge the gap between digital intelligence and physical embodiment.</p>
+                    
+                    <div class="rainbow-card orange">
+                        <h3><i class="fas fa-cogs"></i> Core Concepts</h3>
+                        <p>Physical AI systems must understand and interact with their environment through:</p>
+                        <ul>
+                            <li><strong>Perception:</strong> Using sensors to understand the environment</li>
+                            <li><strong>Reasoning:</strong> Making decisions based on physical constraints</li>
+                            <li><strong>Actuation:</strong> Affecting the physical world through motors, manipulators, etc.</li>
+                            <li><strong>Learning:</strong> Adapting to new situations and improving over time</li>
+                        </ul>
+                    </div>
+                    
+                    <h2><i class="fas fa-history"></i> Historical Context</h2>
+                    <p>The journey of Physical AI began with early robotics in the 1960s and has evolved through several key phases:</p>
+                    
+                    <div class="rainbow-card yellow">
+                        <h4>Evolution Timeline</h4>
+                        <ol>
+                            <li><strong>1960s-1970s:</strong> Early industrial robots with fixed programming</li>
+                            <li><strong>1980s-1990s:</strong> Introduction of basic sensors and feedback systems</li>
+                            <li><strong>2000s:</strong> Emergence of machine learning in robotics</li>
+                            <li><strong>2010s-Present:</strong> Deep learning revolution and embodied AI</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="code-block">
+// Example: Simple Physical AI Agent in Python
+import numpy as np
+
+class PhysicalAIAgent:
+    def __init__(self, sensor_range=10.0):
+        self.sensor_range = sensor_range
+        self.position = np.array([0.0, 0.0])
+        self.velocity = np.array([0.0, 0.0])
+    
+    def sense_environment(self, obstacles):
+        """Detect obstacles within sensor range"""
+        nearby_obstacles = []
+        for obs in obstacles:
+            distance = np.linalg.norm(obs.position - self.position)
+            if distance < self.sensor_range:
+                nearby_obstacles.append((obs, distance))
+        return nearby_obstacles
+    
+    def decide_action(self, sensor_data):
+        """Make decision based on sensor input"""
+        if not sensor_data:
+            # No obstacles detected, move forward
+            return np.array([1.0, 0.0])
+        else:
+            # Avoid closest obstacle
+            closest = min(sensor_data, key=lambda x: x[1])
+            avoidance_vector = self.calculate_avoidance(closest[0])
+            return avoidance_vector
+    
+    def calculate_avoidance(self, obstacle):
+        """Calculate avoidance vector"""
+        direction = self.position - obstacle.position
+        return direction / np.linalg.norm(direction)
+                    </div>
+                    
+                    <h2><i class="fas fa-balance-scale"></i> Key Challenges</h2>
+                    <div class="rainbow-card red">
+                        <h4>Physical World Challenges</h4>
+                        <p>Physical AI systems face unique challenges not present in purely digital AI:</p>
+                        <ul>
+                            <li><strong>Uncertainty:</strong> Sensor noise, environmental changes</li>
+                            <li><strong>Real-time constraints:</strong> Decisions must be made quickly</li>
+                            <li><strong>Safety concerns:</strong> Physical actions can cause harm</li>
+                            <li><strong>Energy efficiency:</strong> Limited power resources</li>
+                            <li><strong>Robustness:</strong> Systems must handle unexpected situations</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                title: "Chapter 2: Mathematical Foundations",
+                content: `
+                    <h1><i class="fas fa-calculator"></i> Chapter 2: Mathematical Foundations</h1>
+                    <p>Mathematics forms the backbone of Physical AI systems. This chapter covers the essential mathematical concepts needed to understand and implement Physical AI solutions.</p>
+                    
+                    <div class="rainbow-card green">
+                        <h3><i class="fas fa-superscript"></i> Linear Algebra for Physical AI</h3>
+                        <p>Linear algebra provides the language for describing positions, orientations, transformations, and movements in physical space.</p>
+                        
+                        <h4>Key Concepts:</h4>
+                        <ul>
+                            <li><strong>Vectors:</strong> Represent positions, velocities, forces</li>
+                            <li><strong>Matrices:</strong> Transformations, rotations, projections</li>
+                            <li><strong>Coordinate Systems:</strong> World, body, sensor frames</li>
+                            <li><strong>Quaternions:</strong> Efficient 3D rotation representation</li>
+                        </ul>
+                    </div>
+                    
+                    <h2><i class="fas fa-chart-line"></i> Calculus and Dynamics</h2>
+                    <p>Understanding motion requires differential equations and calculus:</p>
+                    
+                    <div class="rainbow-card blue">
+                        <h4>Motion Equations</h4>
+                        <p>The fundamental equations of motion for a Physical AI system:</p>
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                            <p><strong>Position:</strong> \( \\vec{p}(t) = \\vec{p}_0 + \\int_0^t \\vec{v}(\\tau) d\\tau \)</p>
+                            <p><strong>Velocity:</strong> \( \\vec{v}(t) = \\vec{v}_0 + \\int_0^t \\vec{a}(\\tau) d\\tau \)</p>
+                            <p><strong>Acceleration:</strong> \( \\vec{a}(t) = \\frac{\\vec{F}(t)}{m} \) (Newton's Second Law)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="code-block">
+// Example: Implementing a Kalman Filter for Sensor Fusion
+class KalmanFilter:
+    def __init__(self, dt, state_dim, measurement_dim):
+        self.dt = dt  // Time step
+        self.A = np.eye(state_dim)  // State transition matrix
+        self.H = np.eye(measurement_dim, state_dim)  // Measurement matrix
+        self.Q = np.eye(state_dim) * 0.01  // Process noise covariance
+        self.R = np.eye(measurement_dim) * 0.1  // Measurement noise covariance
+        self.P = np.eye(state_dim)  // Estimate error covariance
+        self.x = np.zeros(state_dim)  // State vector
+    
+    def predict(self):
+        """Predict next state"""
+        self.x = np.dot(self.A, self.x)
+        self.P = np.dot(np.dot(self.A, self.P), self.A.T) + self.Q
+        return self.x
+    
+    def update(self, z):
+        """Update with measurement"""
+        y = z - np.dot(self.H, self.x)  // Measurement residual
+        S = np.dot(np.dot(self.H, self.P), self.H.T) + self.R  // Residual covariance
+        K = np.dot(np.dot(self.P, self.H.T), np.linalg.inv(S))  // Kalman gain
+        
+        self.x = self.x + np.dot(K, y)
+        I = np.eye(self.P.shape[0])
+        self.P = np.dot(I - np.dot(K, self.H), self.P)
+        
+        return self.x
+
+// Usage for robot localization
+kf = KalmanFilter(dt=0.1, state_dim=4, measurement_dim=2)
+position_estimate = kf.predict()
+                    </div>
+                    
+                    <h2><i class="fas fa-project-diagram"></i> Probability and Statistics</h2>
+                    <div class="rainbow-card purple">
+                        <h4>Handling Uncertainty</h4>
+                        <p>Physical AI systems must operate under uncertainty. Key probabilistic concepts include:</p>
+                        
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                            <tr style="background: linear-gradient(90deg, var(--rainbow-4), var(--rainbow-5)); color: white;">
+                                <th style="padding: 10px; text-align: left;">Concept</th>
+                                <th style="padding: 10px; text-align: left;">Application in Physical AI</th>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Bayesian Inference</td>
+                                <td style="padding: 10px;">Sensor fusion, state estimation</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Gaussian Processes</td>
+                                <td style="padding: 10px;">Terrain modeling, motion prediction</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Markov Decision Processes</td>
+                                <td style="padding: 10px;">Optimal control, path planning</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">Particle Filters</td>
+                                <td style="padding: 10px;">Localization in non-Gaussian systems</td>
+                            </tr>
+                        </table>
+                    </div>
+                `
+            },
+            {
+                title: "Chapter 3: Physics Simulation",
+                content: `
+                    <h1><i class="fas fa-gamepad"></i> Chapter 3: Physics Simulation for AI</h1>
+                    <p>Physics simulation provides a safe, cost-effective environment for training and testing Physical AI systems before deployment in the real world.</p>
+                    
+                    <div class="rainbow-card pink">
+                        <h3><i class="fas fa-vr-cardboard"></i> Why Simulate?</h3>
+                        <p>Simulations offer several advantages for Physical AI development:</p>
+                        <ul>
+                            <li><strong>Safety:</strong> Test dangerous scenarios without risk</li>
+                            <li><strong>Speed:</strong> Run simulations faster than real-time</li>
+                            <li><strong>Scalability:</strong> Test thousands of scenarios simultaneously</li>
+                            <li><strong>Reproducibility:</strong> Exactly replicate test conditions</li>
+                            <li><strong>Cost-effectiveness:</strong> Avoid expensive hardware damage</li>
+                        </ul>
+                    </div>
+                    
+                    <h2><i class="fas fa-cube"></i> Simulation Environments</h2>
+                    <p>Popular physics simulation platforms for Physical AI:</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
+                        <div style="background: linear-gradient(135deg, #6a11cb, #2575fc); padding: 1.5rem; border-radius: 15px; color: white;">
+                            <h4 style="color: white; margin-bottom: 10px;"><i class="fas fa-robot"></i> PyBullet</h4>
+                            <p>Open-source physics simulation for robotics, machine learning, and VR.</p>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #f46b45, #eea849); padding: 1.5rem; border-radius: 15px; color: white;">
+                            <h4 style="color: white; margin-bottom: 10px;"><i class="fas fa-running"></i> MuJoCo</h4>
+                            <p>Physics engine for fast, accurate simulation of complex mechanical systems.</p>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #1d976c, #93f9b9); padding: 1.5rem; border-radius: 15px; color: #333;">
+                            <h4 style="color: #333; margin-bottom: 10px;"><i class="fas fa-car"></i> CARLA</h4>
+                            <p>Open-source simulator for autonomous driving research.</p>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #ff6b6b, #ff8e8e); padding: 1.5rem; border-radius: 15px; color: white;">
+                            <h4 style="color: white; margin-bottom: 10px;"><i class="fas fa-universal-access"></i> Unity ML-Agents</h4>
+                            <p>Unity-based platform for training intelligent agents in rich 3D environments.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="code-block">
+// Example: Creating a simple robot simulation with PyBullet
+import pybullet as p
+import pybullet_data
+import time
+
+// Connect to physics server
+physicsClient = p.connect(p.GUI)  // or p.DIRECT for non-graphical
+p.setAdditionalSearchPath(pybullet_data.getDataPath())
+p.setGravity(0, 0, -9.8)
+
+// Load plane and robot
+planeId = p.loadURDF("plane.urdf")
+robotStartPos = [0, 0, 0.5]
+robotStartOrientation = p.getQuaternionFromEuler([0, 0, 0])
+robotId = p.loadURDF("r2d2.urdf", robotStartPos, robotStartOrientation)
+
+// Simulation loop
+for i in range(10000):
+    // Apply motor controls
+    motorIndices = [0, 1, 2, 3]
+    motorForces = [10, 10, 10, 10]
+    p.setJointMotorControlArray(
+        robotId,
+        motorIndices,
+        p.VELOCITY_CONTROL,
+        targetVelocities=[5, 5, 5, 5],
+        forces=motorForces
+    )
+    
+    // Step simulation
+    p.stepSimulation()
+    time.sleep(1./240.)
+
+// Disconnect
+p.disconnect()
+                    </div>
+                    
+                    <h2><i class="fas fa-random"></i> Domain Randomization</h2>
+                    <div class="rainbow-card orange">
+                        <h4>Bridging the Simulation-to-Reality Gap</h4>
+                        <p>Domain randomization helps AI systems trained in simulation work in the real world by varying simulation parameters during training:</p>
+                        
+                        <ul>
+                            <li><strong>Visual randomization:</strong> Lighting, textures, colors</li>
+                            <li><strong>Physics randomization:</strong> Friction, mass, gravity variations</li>
+                            <li><strong>Dynamics randomization:</strong> Motor noise, sensor noise</li>
+                            <li><strong>Environment randomization:</strong> Object positions, sizes, shapes</li>
+                        </ul>
+                        
+                        <div style="margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                            <p><strong>Example Domain Randomization Parameters:</strong></p>
+                            <pre style="background: rgba(0,0,0,0.1); padding: 10px; border-radius: 5px; overflow-x: auto;">
+domain_params = {
+    'lighting': random.uniform(0.5, 1.5),
+    'friction': random.uniform(0.2, 1.0),
+    'object_mass': random.uniform(0.8, 1.2),
+    'sensor_noise': random.normal(0, 0.1),
+    'camera_angle': random.uniform(-5, 5)
+}</pre>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Chapter 4: Sensors and Robotics",
+                content: `
+                    <h1><i class="fas fa-satellite-dish"></i> Chapter 4: Sensors and Robotics</h1>
+                    <p>Sensors are the "eyes and ears" of Physical AI systems, providing crucial data about the environment. This chapter explores sensor technologies and their integration into robotic systems.</p>
+                    
+                    <div class="rainbow-card blue">
+                        <h3><i class="fas fa-eye"></i> Sensor Types and Applications</h3>
+                        <p>Different sensors provide different types of environmental information:</p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <div style="background: linear-gradient(135deg, #4A00E0, #8E2DE2); padding: 1rem; border-radius: 10px; color: white;">
+                                <h4 style="color: white;"><i class="fas fa-camera"></i> Vision Sensors</h4>
+                                <p>Cameras, depth sensors, LiDAR for spatial understanding</p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #f46b45, #eea849); padding: 1rem; border-radius: 10px; color: white;">
+                                <h4 style="color: white;"><i class="fas fa-wave-square"></i> Inertial Sensors</h4>
+                                <p>IMUs, accelerometers, gyroscopes for motion tracking</p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #1d976c, #93f9b9); padding: 1rem; border-radius: 10px; color: #333;">
+                                <h4 style="color: #333;"><i class="fas fa-hand-paper"></i> Tactile Sensors</h4>
+                                <p>Force, pressure, touch sensors for manipulation</p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #FF416C, #FF4B2B); padding: 1rem; border-radius: 10px; color: white;">
+                                <h4 style="color: white;"><i class="fas fa-satellite"></i> Environmental Sensors</h4>
+                                <p>Temperature, humidity, gas sensors for context</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2><i class="fas fa-microchip"></i> Sensor Fusion</h2>
+                    <p>Combining data from multiple sensors provides more accurate and reliable information than any single sensor alone.</p>
+                    
+                    <div class="rainbow-card green">
+                        <h4>Fusion Techniques</h4>
+                        <p>Different approaches to sensor fusion:</p>
+                        
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                            <tr style="background: linear-gradient(90deg, var(--rainbow-4), var(--rainbow-5)); color: white;">
+                                <th style="padding: 10px; text-align: left;">Fusion Level</th>
+                                <th style="padding: 10px; text-align: left;">Technique</th>
+                                <th style="padding: 10px; text-align: left;">Application</th>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Low-level</td>
+                                <td style="padding: 10px;">Kalman Filters</td>
+                                <td style="padding: 10px;">IMU + GPS fusion</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Mid-level</td>
+                                <td style="padding: 10px;">Feature-based fusion</td>
+                                <td style="padding: 10px;">Camera + LiDAR object detection</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">High-level</td>
+                                <td style="padding: 10px;">Decision fusion</td>
+                                <td style="padding: 10px;">Multi-sensor classification</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="code-block">
+// Example: Simple sensor fusion for robot localization
+class SensorFusion:
+    def __init__(self):
+        self.position = np.array([0.0, 0.0, 0.0])
+        self.orientation = np.array([1.0, 0.0, 0.0, 0.0])  // Quaternion
+        self.covariance = np.eye(6)  // Position + orientation covariance
+        
+    def update_gps(self, gps_data, gps_covariance):
+        """Update with GPS data (low frequency, absolute position)"""
+        // GPS provides absolute position with meter-level accuracy
+        self.position = 0.7 * self.position + 0.3 * gps_data
+        
+    def update_imu(self, imu_data, dt):
+        """Update with IMU data (high frequency, relative motion)"""
+        // IMU provides acceleration and angular velocity
+        acceleration = imu_data['acceleration']
+        angular_vel = imu_data['angular_velocity']
+        
+        // Integrate acceleration to get velocity change
+        velocity_change = acceleration * dt
+        // Simple integration (in real systems, use proper quaternion integration)
+        self.position += velocity_change * dt
+        
+        // Update orientation using angular velocity
+        self.update_orientation(angular_vel, dt)
+        
+    def update_camera(self, visual_odometry):
+        """Update with visual odometry from camera"""
+        // Visual odometry provides relative pose estimation
+        self.position += visual_odometry['translation']
+        self.orientation = self.quaternion_multiply(
+            self.orientation,
+            visual_odometry['rotation']
+        )
+        
+    def quaternion_multiply(self, q1, q2):
+        """Multiply two quaternions"""
+        w1, x1, y1, z1 = q1
+        w2, x2, y2, z2 = q2
+        w = w1*w2 - x1*x2 - y1*y2 - z1*z2
+        x = w1*x2 + x1*w2 + y1*z2 - z1*y2
+        y = w1*y2 - x1*z2 + y1*w2 + z1*x2
+        z = w1*z2 + x1*y2 - y1*x2 + z1*w2
+        return np.array([w, x, y, z])
+                    </div>
+                    
+                    <h2><i class="fas fa-robot"></i> Robotic Platforms</h2>
+                    <div class="rainbow-card purple">
+                        <h4>Common Physical AI Platforms</h4>
+                        <p>Different robotic platforms for different applications:</p>
+                        
+                        <ul>
+                            <li><strong>Mobile Robots:</strong> ROS-based platforms, autonomous vehicles</li>
+                            <li><strong>Manipulators:</strong> Industrial arms, collaborative robots (cobots)</li>
+                            <li><strong>Aerial Robots:</strong> Drones for surveillance, delivery, inspection</li>
+                            <li><strong>Humanoid Robots:</strong> Research platforms for human-like interaction</li>
+                            <li><strong>Specialized Robots:</strong> Surgical robots, underwater robots, space robots</li>
+                        </ul>
+                        
+                        <div style="margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                            <p><strong>Popular Development Platforms:</strong></p>
+                            <ul>
+                                <li><strong>ROS (Robot Operating System):</strong> Middleware for robot software development</li>
+                                <li><strong>Arduino/Raspberry Pi:</strong> For prototyping and education</li>
+                                <li><strong>NVIDIA Jetson:</strong> AI computing at the edge</li>
+                                <li><strong>Boston Dynamics SDK:</strong> For advanced mobile manipulation</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Chapter 5: Control Systems",
+                content: `
+                    <h1><i class="fas fa-cogs"></i> Chapter 5: Control Systems for Physical AI</h1>
+                    <p>Control systems translate AI decisions into physical actions. This chapter covers classical and modern control techniques for Physical AI systems.</p>
+                    
+                    <div class="rainbow-card red">
+                        <h3><i class="fas fa-balance-scale"></i> Control Theory Basics</h3>
+                        <p>Control systems ensure that physical systems behave as desired despite disturbances and uncertainties.</p>
+                        
+                        <h4>Key Control Concepts:</h4>
+                        <ul>
+                            <li><strong>Feedback Control:</strong> Using sensor measurements to correct errors</li>
+                            <li><strong>Feedforward Control:</strong> Anticipating and compensating for known disturbances</li>
+                            <li><strong>Stability:</strong> System returns to equilibrium after disturbances</li>
+                            <li><strong>Robustness:</strong> System maintains performance despite model uncertainties</li>
+                            <li><strong>Adaptive Control:</strong> System adjusts to changing conditions</li>
+                        </ul>
+                    </div>
+                    
+                    <h2><i class="fas fa-sliders-h"></i> Classical Control Methods</h2>
+                    <p>Traditional control methods that form the foundation of modern control systems:</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
+                        <div style="background: linear-gradient(135deg, #2193b0, #6dd5ed); padding: 1.5rem; border-radius: 15px; color: white;">
+                            <h4 style="color: white; margin-bottom: 10px;">PID Control</h4>
+                            <p>Proportional-Integral-Derivative control - the workhorse of industrial control systems.</p>
+                            <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px; margin-top: 10px;">
+                                \( u(t) = K_p e(t) + K_i \\int_0^t e(\\tau) d\\tau + K_d \\frac{de(t)}{dt} \)
+                            </div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #cc2b5e, #753a88); padding: 1.5rem; border-radius: 15px; color: white;">
+                            <h4 style="color: white; margin-bottom: 10px;">State-Space Control</h4>
+                            <p>Modern control approach for multi-input multi-output systems.</p>
+                            <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px; margin-top: 10px;">
+                                \( \\dot{x} = Ax + Bu \)
+                                \( y = Cx + Du \)
+                            </div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #42275a, #734b6d); padding: 1.5rem; border-radius: 15px; color: white;">
+                            <h4 style="color: white; margin-bottom: 10px;">Optimal Control</h4>
+                            <p>Minimizing a cost function to find the best control strategy.</p>
+                            <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px; margin-top: 10px;">
+                                \( J = \\int_0^T L(x,u) dt \)
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="code-block">
+// Example: PID Controller Implementation
+class PIDController:
+    def __init__(self, Kp, Ki, Kd, dt, limits=(-float('inf'), float('inf'))):
+        self.Kp = Kp  // Proportional gain
+        self.Ki = Ki  // Integral gain
+        self.Kd = Kd  // Derivative gain
+        self.dt = dt  // Time step
+        self.limits = limits  // Output limits
+        
+        self.integral = 0.0
+        self.previous_error = 0.0
+        self.previous_output = 0.0
+        
+    def compute(self, setpoint, measurement):
+        """Compute control output"""
+        error = setpoint - measurement
+        
+        // Proportional term
+        P = self.Kp * error
+        
+        // Integral term with anti-windup
+        self.integral += error * self.dt
+        I = self.Ki * self.integral
+        
+        // Derivative term (filtered)
+        derivative = (error - self.previous_error) / self.dt
+        D = self.Kd * derivative
+        
+        // Compute raw output
+        output = P + I + D
+        
+        // Apply output limits
+        output = max(self.limits[0], min(self.limits[1], output))
+        
+        // Anti-windup: clamp integral if output is saturated
+        if output != P + I + D:
+            // Adjust integral to prevent windup
+            self.integral -= error * self.dt
+        
+        self.previous_error = error
+        self.previous_output = output
+        
+        return output
+    
+    def reset(self):
+        """Reset controller state"""
+        self.integral = 0.0
+        self.previous_error = 0.0
+        self.previous_output = 0.0
+
+// Usage for drone altitude control
+pid_altitude = PIDController(Kp=2.5, Ki=0.5, Kd=1.2, dt=0.01, limits=(-10, 10))
+thrust_command = pid_altitude.compute(target_altitude, current_altitude)
+                    </div>
+                    
+                    <h2><i class="fas fa-brain"></i> AI-Enhanced Control</h2>
+                    <div class="rainbow-card yellow">
+                        <h4>Modern Control with Machine Learning</h4>
+                        <p>AI techniques are revolutionizing control systems:</p>
+                        
+                        <ul>
+                            <li><strong>Reinforcement Learning Control:</strong> Learn control policies through trial and error</li>
+                            <li><strong>Neural Network Controllers:</strong> Approximate complex control laws</li>
+                            <li><strong>Adaptive Control with Learning:</strong> Online adaptation to changing dynamics</li>
+                            <li><strong>Model Predictive Control with Learning:</strong> Combine optimization with learned models</li>
+                            <li><strong>Imitation Learning:</strong> Learn from human demonstrations</li>
+                        </ul>
+                        
+                        <div style="margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                            <p><strong>Example: Reinforcement Learning for Robot Control</strong></p>
+                            <pre style="background: rgba(0,0,0,0.1); padding: 10px; border-radius: 5px; overflow-x: auto;">
+// Pseudo-code for RL control
+class RLController:
+    def __init__(self, state_dim, action_dim):
+        self.policy_network = PolicyNetwork(state_dim, action_dim)
+        self.value_network = ValueNetwork(state_dim)
+        
+    def get_action(self, state):
+        // Use policy to select action
+        action_mean, action_std = self.policy_network(state)
+        action = sample_from_distribution(action_mean, action_std)
+        return action
+    
+    def update(self, experiences):
+        // Update policy using collected experiences
+        advantages = compute_advantages(experiences)
+        policy_loss = compute_policy_loss(experiences, advantages)
+        value_loss = compute_value_loss(experiences)
+        
+        optimize(policy_loss, value_loss)
+                            </pre>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Chapter 6: Industry Applications",
+                content: `
+                    <h1><i class="fas fa-industry"></i> Chapter 6: Industry Applications of Physical AI</h1>
+                    <p>Physical AI is transforming industries by enabling intelligent automation, enhanced safety, and new capabilities. This chapter explores real-world applications across various sectors.</p>
+                    
+                    <div class="rainbow-card purple">
+                        <h3><i class="fas fa-warehouse"></i> Manufacturing and Logistics</h3>
+                        <p>Physical AI revolutionizes production lines, quality control, and supply chain management:</p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <div style="background: linear-gradient(135deg, #FF416C, #FF4B2B); padding: 1rem; border-radius: 10px; color: white;">
+                                <h4 style="color: white;"><i class="fas fa-robot"></i> Smart Robotics</h4>
+                                <p>Collaborative robots working safely alongside humans</p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #1d976c, #93f9b9); padding: 1rem; border-radius: 10px; color: #333;">
+                                <h4 style="color: #333;"><i class="fas fa-search"></i> Quality Inspection</h4>
+                                <p>AI-powered visual inspection with superhuman accuracy</p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #4A00E0, #8E2DE2); padding: 1rem; border-radius: 10px; color: white;">
+                                <h4 style="color: white;"><i class="fas fa-boxes"></i> Automated Warehousing</h4>
+                                <p>Autonomous mobile robots for efficient storage and retrieval</p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #f46b45, #eea849); padding: 1rem; border-radius: 10px; color: white;">
+                                <h4 style="color: white;"><i class="fas fa-truck-loading"></i> Predictive Maintenance</h4>
+                                <p>AI systems predicting equipment failures before they happen</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2><i class="fas fa-car"></i> Autonomous Vehicles</h2>
+                    <p>Self-driving technology represents one of the most complex applications of Physical AI:</p>
+                    
+                    <div class="rainbow-card blue">
+                        <h4>Autonomous Vehicle Stack</h4>
+                        <p>The complete system architecture for self-driving vehicles:</p>
+                        
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                            <tr style="background: linear-gradient(90deg, var(--rainbow-4), var(--rainbow-5)); color: white;">
+                                <th style="padding: 10px; text-align: left;">System Component</th>
+                                <th style="padding: 10px; text-align: left;">AI Technology</th>
+                                <th style="padding: 10px; text-align: left;">Function</th>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Perception</td>
+                                <td style="padding: 10px;">Computer Vision, LiDAR Processing</td>
+                                <td style="padding: 10px;">Detect objects, lane markings, traffic signs</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Localization</td>
+                                <td style="padding: 10px;">SLAM, Sensor Fusion</td>
+                                <td style="padding: 10px;">Determine precise vehicle position</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Prediction</td>
+                                <td style="padding: 10px;">Behavior Prediction Models</td>
+                                <td style="padding: 10px;">Predict movements of other road users</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">Planning & Control</td>
+                                <td style="padding: 10px;">Reinforcement Learning, MPC</td>
+                                <td style="padding: 10px;">Generate safe, comfortable trajectories</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="code-block">
+// Example: Autonomous Vehicle Perception Pipeline
+class AutonomousVehiclePerception:
+    def __init__(self):
+        self.camera_processor = CameraProcessor()
+        self.lidar_processor = LidarProcessor()
+        self.radar_processor = RadarProcessor()
+        self.fusion_engine = SensorFusionEngine()
+        
+    def process_frame(self, sensor_data):
+        """Process one time step of sensor data"""
+        // Process each sensor modality
+        camera_objects = self.camera_processor.detect_objects(
+            sensor_data['camera']
+        )
+        lidar_objects = self.lidar_processor.detect_objects(
+            sensor_data['lidar']
+        )
+        radar_objects = self.radar_processor.detect_objects(
+            sensor_data['radar']
+        )
+        
+        // Fuse detections from all sensors
+        fused_objects = self.fusion_engine.fuse_detections(
+            camera_objects,
+            lidar_objects,
+            radar_objects
+        )
+        
+        // Track objects over time
+        tracked_objects = self.tracker.update(fused_objects)
+        
+        // Classify object types and predict behavior
+        classified_objects = self.classify_and_predict(tracked_objects)
+        
+        return classified_objects
+    
+    def classify_and_predict(self, objects):
+        """Classify objects and predict their future behavior"""
+        for obj in objects:
+            // Use neural network for classification
+            obj.type = self.classification_network(obj.features)
+            
+            // Predict future trajectory
+            if obj.type == 'vehicle' or obj.type == 'pedestrian':
+                obj.predicted_trajectory = self.prediction_network(
+                    obj.history,
+                    obj.type
+                )
+        
+        return objects
+
+// Main perception loop
+perception = AutonomousVehiclePerception()
+while vehicle_running:
+    sensor_data = get_sensor_data()
+    environment_model = perception.process_frame(sensor_data)
+    send_to_planning_system(environment_model)
+    time.sleep(0.1)  // 10Hz perception rate
+                    </div>
+                    
+                    <h2><i class="fas fa-medkit"></i> Healthcare and Medical Robotics</h2>
+                    <div class="rainbow-card green">
+                        <h4>AI in Medical Applications</h4>
+                        <p>Physical AI is transforming healthcare through precise, consistent, and tireless robotic systems:</p>
+                        
+                        <ul>
+                            <li><strong>Surgical Robots:</strong> Da Vinci system for minimally invasive surgery</li>
+                            <li><strong>Rehabilitation Robots:</strong> Exoskeletons for physical therapy</li>
+                            <li><strong>Assistive Robots:</strong> Help for elderly and disabled individuals</li>
+                            <li><strong>Laboratory Automation:</strong> AI-powered drug discovery and testing</li>
+                            <li><strong>Telemedicine Robots:</strong> Remote patient examination and care</li>
+                        </ul>
+                        
+                        <div style="margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                            <p><strong>Surgical AI Case Study:</strong> AI-enhanced robotic surgery systems can:</p>
+                            <ul>
+                                <li>Filter surgeon hand tremors for greater precision</li>
+                                <li>Provide haptic feedback of tissue properties</li>
+                                <li>Identify anatomical structures in real-time</li>
+                                <li>Suggest optimal surgical approaches based on patient data</li>
+                                <li>Monitor vital signs and adjust anesthesia automatically</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h2><i class="fas fa-leaf"></i> Agriculture and Environmental Monitoring</h2>
+                    <div class="rainbow-card orange">
+                        <h4>Smart Agriculture Systems</h4>
+                        <p>Physical AI helps address global food security and environmental challenges:</p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <div>
+                                <h5><i class="fas fa-drone"></i> Agricultural Drones</h5>
+                                <p>Monitor crop health, apply pesticides precisely</p>
+                            </div>
+                            <div>
+                                <h5><i class="fas fa-tractor"></i> Autonomous Farming</h5>
+                                <p>Self-driving tractors and harvesters</p>
+                            </div>
+                            <div>
+                                <h5><i class="fas fa-seedling"></i> Precision Agriculture</h5>
+                                <p>AI-powered irrigation and fertilization</p>
+                            </div>
+                            <div>
+                                <h5><i class="fas fa-recycle"></i> Environmental Robots</h5>
+                                <p>Ocean cleaning, forest monitoring, pollution tracking</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Chapter 7: Future Trends",
+                content: `
+                    <h1><i class="fas fa-rocket"></i> Chapter 7: Future Trends in Physical AI</h1>
+                    <p>The field of Physical AI is rapidly evolving. This chapter explores emerging trends and future directions that will shape the next generation of intelligent physical systems.</p>
+                    
+                    <div class="rainbow-card pink">
+                        <h3><i class="fas fa-crystal-ball"></i> Emerging Technologies</h3>
+                        <p>Several cutting-edge technologies are converging to enable new Physical AI capabilities:</p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <div style="background: linear-gradient(135deg, #667eea, #764ba2); padding: 1rem; border-radius: 10px; color: white;">
+                                <h4 style="color: white;"><i class="fas fa-brain"></i> Neuromorphic Computing</h4>
+                                <p>Brain-inspired hardware for energy-efficient AI at the edge</p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #f093fb, #f5576c); padding: 1rem; border-radius: 10px; color: white;">
+                                <h4 style="color: white;"><i class="fas fa-quantum-computer"></i> Quantum AI</h4>
+                                <p>Quantum computing for solving complex optimization problems</p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #4facfe, #00f2fe); padding: 1rem; border-radius: 10px; color: white;">
+                                <h4 style="color: white;"><i class="fas fa-dna"></i> Bio-hybrid Systems</h4>
+                                <p>Combining biological components with artificial systems</p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #43e97b, #38f9d7); padding: 1rem; border-radius: 10px; color: #333;">
+                                <h4 style="color: #333;"><i class="fas fa-atom"></i> Materials Intelligence</h4>
+                                <p>Smart materials with embedded computational capabilities</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2><i class="fas fa-users"></i> Human-AI Collaboration</h2>
+                    <p>The future of Physical AI lies in seamless collaboration between humans and intelligent systems:</p>
+                    
+                    <div class="rainbow-card blue">
+                        <h4>Collaborative Intelligence</h4>
+                        <p>New paradigms for human-AI interaction in physical spaces:</p>
+                        
+                        <ul>
+                            <li><strong>Intuitive Interfaces:</strong> Natural language, gesture, and thought control</li>
+                            <li><strong>Shared Autonomy:</strong> Dynamic allocation of control between human and AI</li>
+                            <li><strong>Explainable AI:</strong> Systems that can explain their decisions and actions</li>
+                            <li><strong>Emotional Intelligence:</strong> AI that understands and responds to human emotions</li>
+                            <li><strong>Trust Calibration:</strong> Systems that build appropriate levels of trust</li>
+                        </ul>
+                        
+                        <div style="margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                            <p><strong>Example: Collaborative Manufacturing Cell</strong></p>
+                            <p>Future factories will feature humans and robots working together in dynamic teams:</p>
+                            <ul>
+                                <li>AI systems understand human intentions through observation</li>
+                                <li>Robots adapt their behavior based on human skill level and fatigue</li>
+                                <li>Augmented reality interfaces provide real-time guidance and feedback</li>
+                                <li>Predictive systems anticipate human needs and prepare accordingly</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="code-block">
+// Example: Human-AI Collaborative System Architecture
+class CollaborativeAISystem:
+    def __init__(self):
+        self.human_model = HumanStateEstimator()
+        self.intention_predictor = IntentionPredictionNetwork()
+        self.task_planner = CollaborativeTaskPlanner()
+        self.safety_monitor = SafetyMonitoringSystem()
+        
+    def operate_with_human(self, human_observations, task_requirements):
+        """Execute collaborative task with human partner"""
+        // Estimate human state (position, posture, attention, fatigue)
+        human_state = self.human_model.estimate(human_observations)
+        
+        // Predict human intentions and next actions
+        human_intentions = self.intention_predictor.predict(
+            human_state,
+            task_requirements
+        )
+        
+        // Plan collaborative actions
+        ai_actions = self.task_planner.plan(
+            task_requirements,
+            human_state,
+            human_intentions
+        )
+        
+        // Ensure safety at all times
+        safe_actions = self.safety_monitor.validate(
+            ai_actions,
+            human_state
+        )
+        
+        // Execute actions with appropriate communication
+        self.execute_actions(safe_actions, human_state)
+        
+        return safe_actions
+    
+    def execute_actions(self, actions, human_state):
+        """Execute actions with appropriate human communication"""
+        for action in actions:
+            // Choose communication modality based on context
+            if human_state.attention_level < 0.3:
+                // Human is distracted, use auditory alert
+                self.auditory_alert(action.purpose)
+            elif action.complexity > 0.7:
+                // Complex action, use visual demonstration
+                self.visual_demonstration(action)
+            else:
+                // Simple action, proceed normally
+                self.robot.execute(action)
+            
+            // Monitor human response and adapt
+            human_feedback = self.monitor_human_response()
+            if human_feedback.confusion > 0.5:
+                // Human is confused, provide additional explanation
+                self.explain_action(action)
+
+// Future collaborative system in action
+factory_ai = CollaborativeAISystem()
+while production_ongoing:
+    human_data = get_human_sensor_data()
+    task = get_current_task()
+    factory_ai.operate_with_human(human_data, task)
+                    </div>
+                    
+                    <h2><i class="fas fa-globe"></i> Societal Impact and Ethics</h2>
+                    <div class="rainbow-card red">
+                        <h4>Responsible Physical AI Development</h4>
+                        <p>As Physical AI systems become more capable and widespread, ethical considerations become increasingly important:</p>
+                        
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                            <tr style="background: linear-gradient(90deg, var(--rainbow-4), var(--rainbow-5)); color: white;">
+                                <th style="padding: 10px; text-align: left;">Ethical Challenge</th>
+                                <th style="padding: 10px; text-align: left;">Potential Solutions</th>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Job Displacement</td>
+                                <td style="padding: 10px;">Reskilling programs, human-AI collaboration focus</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Safety and Accountability</td>
+                                <td style="padding: 10px;">Explainable AI, rigorous testing, clear liability frameworks</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Privacy Concerns</td>
+                                <td style="padding: 10px;">Privacy-preserving AI, data minimization, transparent data use</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Bias and Fairness</td>
+                                <td style="padding: 10px;">Diverse training data, bias detection algorithms, fairness audits</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">Autonomous Weapons</td>
+                                <td style="padding: 10px;">International regulations, meaningful human control requirements</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <h2><i class="fas fa-infinity"></i> Long-term Vision</h2>
+                    <div class="rainbow-card yellow">
+                        <h4>The Future of Embodied Intelligence</h4>
+                        <p>Looking decades ahead, Physical AI could enable:</p>
+                        
+                        <ul>
+                            <li><strong>General-Purpose Robots:</strong> Robots that can learn and perform any physical task</li>
+                            <li><strong>Self-Replicating Systems:</strong> Autonomous systems that can build copies of themselves</li>
+                            <li><strong>Global Scale Robotics:</strong> Coordinated fleets of robots addressing global challenges</li>
+                            <li><strong>Conscious Machines:</strong> AI systems with self-awareness and subjective experience</li>
+                            <li><strong>Post-Scarcity Society:</strong> Physical AI enables abundance of goods and services</li>
+                            <li><strong>Space Colonization:</strong> Autonomous systems building habitats on other planets</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                title: "Chapter 8: Practical Projects",
+                content: `
+                    <h1><i class="fas fa-tools"></i> Chapter 8: Practical Physical AI Projects</h1>
+                    <p>This chapter provides hands-on projects to help you apply Physical AI concepts. Each project is designed to build practical skills while reinforcing theoretical knowledge.</p>
+                    
+                    <div class="rainbow-card purple">
+                        <h3><i class="fas fa-project-diagram"></i> Project Categories</h3>
+                        <p>Projects are organized by difficulty level and required resources:</p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <div style="background: linear-gradient(135deg, #4CAF50, #8BC34A); padding: 1rem; border-radius: 10px; color: white;">
+                                <h4 style="color: white;">Beginner</h4>
+                                <p>Simulation-only, minimal coding required</p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #FF9800, #FFC107); padding: 1rem; border-radius: 10px; color: #333;">
+                                <h4 style="color: #333;">Intermediate</h4>
+                                <p>Basic hardware, moderate coding complexity</p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #F44336, #E91E63); padding: 1rem; border-radius: 10px; color: white;">
+                                <h4 style="color: white;">Advanced</h4>
+                                <p>Complex hardware, significant coding required</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2><i class="fas fa-robot"></i> Project 1: Simulated Robot Navigation</h2>
+                    <div class="rainbow-card blue">
+                        <h4>Goal: Create a robot that can navigate through a maze</h4>
+                        
+                        <p><strong>Learning Objectives:</strong></p>
+                        <ul>
+                            <li>Implement basic path planning algorithms</li>
+                            <li>Work with robot simulation environments</li>
+                            <li>Understand sensor data processing</li>
+                            <li>Implement obstacle avoidance</li>
+                        </ul>
+                        
+                        <div class="code-block">
+// Starter code for maze navigation
+import numpy as np
+import matplotlib.pyplot as plt
+
+class MazeNavigator:
+    def __init__(self, maze):
+        self.maze = maze
+        self.position = (1, 1)  // Start position
+        self.goal = (maze.shape[0]-2, maze.shape[1]-2)  // Bottom-right corner
+        
+    def depth_first_search(self):
+        """Find path using DFS"""
+        stack = [(self.position, [self.position])]
+        visited = set([self.position])
+        
+        while stack:
+            (x, y), path = stack.pop()
+            
+            if (x, y) == self.goal:
+                return path
+            
+            // Check neighbors
+            for dx, dy in [(1,0), (-1,0), (0,1), (0,-1)]:
+                nx, ny = x + dx, y + dy
+                if (0 <= nx < self.maze.shape[0] and 
+                    0 <= ny < self.maze.shape[1] and 
+                    self.maze[nx, ny] == 0 and 
+                    (nx, ny) not in visited):
+                    visited.add((nx, ny))
+                    stack.append(((nx, ny), path + [(nx, ny)]))
+        
+        return None  // No path found
+    
+    def visualize_path(self, path):
+        """Visualize the maze and path"""
+        maze_display = self.maze.copy()
+        for x, y in path:
+            maze_display[x, y] = 0.5  // Mark path
+        
+        plt.imshow(maze_display, cmap='gray')
+        plt.plot(self.position[1], self.position[0], 'go')  // Start
+        plt.plot(self.goal[1], self.goal[0], 'ro')  // Goal
+        plt.title('Maze Navigation')
+        plt.show()
+
+// Create a simple maze (0 = open, 1 = wall)
+maze = np.array([
+    [1,1,1,1,1,1,1],
+    [1,0,0,0,1,0,1],
+    [1,0,1,0,1,0,1],
+    [1,0,1,0,0,0,1],
+    [1,0,1,1,1,0,1],
+    [1,0,0,0,0,0,1],
+    [1,1,1,1,1,1,1]
+])
+
+navigator = MazeNavigator(maze)
+path = navigator.depth_first_search()
+if path:
+    navigator.visualize_path(path)
+                        </div>
+                    </div>
+                    
+                    <h2><i class="fas fa-hand-paper"></i> Project 2: Robotic Arm Control</h2>
+                    <div class="rainbow-card green">
+                        <h4>Goal: Program a robotic arm to perform pick-and-place tasks</h4>
+                        
+                        <p><strong>Required Hardware/Software:</strong></p>
+                        <ul>
+                            <li>Robotic arm simulator (PyBullet or CoppeliaSim)</li>
+                            <li>Python with robotics libraries</li>
+                            <li>Optional: Physical robotic arm (UR5, Panda, or DIY)</li>
+                        </ul>
+                        
+                        <p><strong>Key Concepts:</strong></p>
+                        <ul>
+                            <li>Forward and inverse kinematics</li>
+                            <li>Trajectory planning</li>
+                            <li>Motion control</li>
+                            <li>Object detection and localization</li>
+                        </ul>
+                    </div>
+                    
+                    <h2><i class="fas fa-car"></i> Project 3: Autonomous Vehicle Simulation</h2>
+                    <div class="rainbow-card orange">
+                        <h4>Goal: Build a self-driving car simulation</h4>
+                        
+                        <p><strong>Features to Implement:</strong></p>
+                        <ol>
+                            <li>Lane keeping using computer vision</li>
+                            <li>Object detection (cars, pedestrians, signs)</li>
+                            <li>Path planning and following</li>
+                            <li>Traffic rule compliance</li>
+                            <li>Emergency braking</li>
+                        </ol>
+                        
+                        <div class="code-block">
+// Simplified lane detection example
+import cv2
+import numpy as np
+
+class LaneDetector:
+    def __init__(self):
+        self.previous_left_fit = None
+        self.previous_right_fit = None
+        
+    def detect_lanes(self, image):
+        // Convert to grayscale
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        
+        // Apply Gaussian blur
+        blurred = cv2.GaussianBlur(gray, (5, 5), 0)
+        
+        // Edge detection
+        edges = cv2.Canny(blurred, 50, 150)
+        
+        // Region of interest mask
+        height, width = edges.shape
+        mask = np.zeros_like(edges)
+        polygon = np.array([[
+            (width * 0.1, height),
+            (width * 0.45, height * 0.6),
+            (width * 0.55, height * 0.6),
+            (width * 0.9, height)
+        ]], dtype=np.int32)
+        cv2.fillPoly(mask, polygon, 255)
+        masked_edges = cv2.bitwise_and(edges, mask)
+        
+        // Hough transform for line detection
+        lines = cv2.HoughLinesP(masked_edges, 1, np.pi/180, 20, 
+                                np.array([]), minLineLength=20, maxLineGap=300)
+        
+        // Separate left and right lines
+        left_lines, right_lines = self.separate_lines(lines)
+        
+        // Fit polynomials to lane lines
+        left_fit = self.fit_polynomial(left_lines, height)
+        right_fit = self.fit_polynomial(right_lines, height)
+        
+        return left_fit, right_fit
+    
+    def separate_lines(self, lines):
+        left_lines = []
+        right_lines = []
+        if lines is not None:
+            for line in lines:
+                x1, y1, x2, y2 = line[0]
+                slope = (y2 - y1) / (x2 - x1 + 1e-6)
+                if slope < -0.3:  // Left lane (negative slope)
+                    left_lines.append(line[0])
+                elif slope > 0.3:  // Right lane (positive slope)
+                    right_lines.append(line[0])
+        return left_lines, right_lines
+    
+    def fit_polynomial(self, lines, img_height):
+        if not lines:
+            return None
+        
+        points = []
+        for line in lines:
+            x1, y1, x2, y2 = line
+            points.append([x1, y1])
+            points.append([x2, y2])
+        
+        points = np.array(points)
+        if len(points) < 2:
+            return None
+        
+        // Fit 2nd degree polynomial
+        coefficients = np.polyfit(points[:, 1], points[:, 0], 2)
+        return coefficients
+                        </div>
+                    </div>
+                    
+                    <h2><i class="fas fa-brain"></i> Project 4: Reinforcement Learning for Robot Control</h2>
+                    <div class="rainbow-card pink">
+                        <h4>Goal: Train a robot to walk using reinforcement learning</h4>
+                        
+                        <p><strong>Environment Setup:</strong></p>
+                        <ul>
+                            <li>Use OpenAI Gym with MuJoCo or PyBullet environments</li>
+                            <li>Implement PPO or SAC algorithm</li>
+                            <li>Train in simulation, test in simulation</li>
+                            <li>Optional: Transfer to physical robot</li>
+                        </ul>
+                        
+                        <p><strong>Success Metrics:</strong></p>
+                        <ul>
+                            <li>Distance traveled without falling</li>
+                            <li>Energy efficiency (low torque usage)</li>
+                            <li>Stability (smooth motion)</li>
+                            <li>Speed of learning (sample efficiency)</li>
+                        </ul>
+                    </div>
+                    
+                    <h2><i class="fas fa-microchip"></i> Project 5: Edge AI for Physical Systems</h2>
+                    <div class="rainbow-card red">
+                        <h4>Goal: Deploy AI models on edge devices for real-time control</h4>
+                        
+                        <p><strong>Technologies to Use:</strong></p>
+                        <ul>
+                            <li><strong>Hardware:</strong> NVIDIA Jetson, Raspberry Pi + Coral TPU, Arduino Nano 33 BLE</li>
+                            <li><strong>Models:</strong> Quantized neural networks, MobileNet, EfficientNet</li>
+                            <li><strong>Frameworks:</strong> TensorFlow Lite, PyTorch Mobile, ONNX Runtime</li>
+                        </ul>
+                        
+                        <p><strong>Application Ideas:</strong></p>
+                        <ul>
+                            <li>Gesture-controlled robot</li>
+                            <li>Real-time object tracking</li>
+                            <li>Anomaly detection in industrial equipment</li>
+                            <li>Smart agriculture monitoring</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                title: "Chapter 9: Appendices & Resources",
+                content: `
+                    <h1><i class="fas fa-book"></i> Chapter 9: Appendices & Resources</h1>
+                    <p>This chapter provides additional resources, references, and appendices to support your Physical AI journey.</p>
+                    
+                    <div class="rainbow-card purple">
+                        <h3><i class="fas fa-graduation-cap"></i> Learning Resources</h3>
+                        
+                        <h4>Online Courses</h4>
+                        <ul>
+                            <li><strong>Coursera:</strong> Robotics Specialization (University of Pennsylvania)</li>
+                            <li><strong>edX:</strong> MIT's Underactuated Robotics</li>
+                            <li><strong>Udacity:</strong> Self-Driving Car Engineer Nanodegree</li>
+                            <li><strong>YouTube:</strong> Stanford CS231n (Computer Vision), CS229 (Machine Learning)</li>
+                        </ul>
+                        
+                        <h4>Books</h4>
+                        <ul>
+                            <li><strong>"Probabilistic Robotics"</strong> by Thrun, Burgard, and Fox</li>
+                            <li><strong>"Modern Robotics: Mechanics, Planning, and Control"</strong> by Lynch and Park</li>
+                            <li><strong>"Reinforcement Learning: An Introduction"</strong> by Sutton and Barto</li>
+                            <li><strong>"Deep Learning"</strong> by Goodfellow, Bengio, and Courville</li>
+                        </ul>
+                    </div>
+                    
+                    <h2><i class="fas fa-tools"></i> Software Tools</h2>
+                    <div class="rainbow-card blue">
+                        <h4>Essential Software Stack</h4>
+                        
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                            <tr style="background: linear-gradient(90deg, var(--rainbow-4), var(--rainbow-5)); color: white;">
+                                <th style="padding: 10px; text-align: left;">Tool</th>
+                                <th style="padding: 10px; text-align: left;">Purpose</th>
+                                <th style="padding: 10px; text-align: left;">Link</th>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">ROS/ROS2</td>
+                                <td style="padding: 10px;">Robot middleware</td>
+                                <td style="padding: 10px;">ros.org</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">PyBullet</td>
+                                <td style="padding: 10px;">Physics simulation</td>
+                                <td style="padding: 10px;">pybullet.org</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">OpenCV</td>
+                                <td style="padding: 10px;">Computer vision</td>
+                                <td style="padding: 10px;">opencv.org</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">TensorFlow/PyTorch</td>
+                                <td style="padding: 10px;">Deep learning</td>
+                                <td style="padding: 10px;">tensorflow.org / pytorch.org</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">Gazebo</td>
+                                <td style="padding: 10px;">Robot simulation</td>
+                                <td style="padding: 10px;">gazebosim.org</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <h2><i class="fas fa-microchip"></i> Hardware Platforms</h2>
+                    <div class="rainbow-card green">
+                        <h4>Development Kits and Platforms</h4>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <div style="background: linear-gradient(135deg, #667eea, #764ba2); padding: 1rem; border-radius: 10px; color: white;">
+                                <h5 style="color: white;">NVIDIA Jetson Series</h5>
+                                <p>AI computing at the edge</p>
+                                <p><small>Best for: Computer vision, deep learning inference</small></p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #f093fb, #f5576c); padding: 1rem; border-radius: 10px; color: white;">
+                                <h5 style="color: white;">Raspberry Pi</h5>
+                                <p>Low-cost prototyping</p>
+                                <p><small>Best for: Education, simple robotics</small></p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #4facfe, #00f2fe); padding: 1rem; border-radius: 10px; color: white;">
+                                <h5 style="color: white;">Arduino</h5>
+                                <p>Real-time control</p>
+                                <p><small>Best for: Sensors, actuators, real-time tasks</small></p>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #43e97b, #38f9d7); padding: 1rem; border-radius: 10px; color: #333;">
+                                <h5 style="color: #333;">BeagleBone</h5>
+                                <p>Industrial applications</p>
+                                <p><small>Best for: Industrial IoT, real-time Linux</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2><i class="fas fa-code"></i> Code Examples Repository</h2>
+                    <div class="rainbow-card yellow">
+                        <h4>GitHub Repositories for Physical AI</h4>
+                        
+                        <ul>
+                            <li><strong>OpenAI Baselines:</strong> High-quality implementations of RL algorithms</li>
+                            <li><strong>Stanford Robotic Manipulation:</strong> Course code and examples</li>
+                            <li><strong>PyRobot:</strong> Facebook's lightweight robot framework</li>
+                            <li><strong>CARLA:</strong> Open-source simulator for autonomous driving</li>
+                            <li><strong>AirSim:</strong> Simulator for drones and cars (Microsoft)</li>
+                        </ul>
+                        
+                        <div class="code-block">
+// Quick Reference: Common Physical AI Patterns
+
+// 1. Sensor Data Processing Pattern
+class SensorProcessor:
+    def process_stream(self, sensor_data):
+        // Filter noise
+        filtered = self.filter(sensor_data)
+        // Extract features
+        features = self.extract_features(filtered)
+        // Fuse with other sensors
+        fused = self.sensor_fusion(features)
+        return fused
+
+// 2. Control Loop Pattern
+class ControlSystem:
+    def control_loop(self):
+        while True:
+            // Sense
+            sensor_readings = self.read_sensors()
+            // Think
+            command = self.controller.compute(sensor_readings)
+            // Act
+            self.actuators.execute(command)
+            // Wait for next cycle
+            time.sleep(self.dt)
+
+// 3. Learning System Pattern
+class LearningSystem:
+    def train(self, environment):
+        for episode in range(num_episodes):
+            state = environment.reset()
+            done = False
+            while not done:
+                action = self.policy.select_action(state)
+                next_state, reward, done = environment.step(action)
+                self.memory.store(state, action, reward, next_state, done)
+                state = next_state
+            
+            // Learn from experience
+            if len(self.memory) > batch_size:
+                self.learn_from_memory()
+                        </div>
+                    </div>
+                    
+                    <h2><i class="fas fa-users"></i> Community & Support</h2>
+                    <div class="rainbow-card pink">
+                        <h4>Get Involved in the Physical AI Community</h4>
+                        
+                        <p><strong>Online Communities:</strong></p>
+                        <ul>
+                            <li><strong>Reddit:</strong> r/robotics, r/reinforcementlearning, r/ROS</li>
+                            <li><strong>Discord/Slack:</strong> ROS community, PyTorch community</li>
+                            <li><strong>Stack Overflow:</strong> robotics, opencv, tensorflow tags</li>
+                        </ul>
+                        
+                        <p><strong>Conferences:</strong></p>
+                        <ul>
+                            <li>IEEE International Conference on Robotics and Automation (ICRA)</li>
+                            <li>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</li>
+                            <li>Conference on Robot Learning (CoRL)</li>
+                            <li>Neural Information Processing Systems (NeurIPS) - robotics workshops</li>
+                        </ul>
+                        
+                        <p><strong>Open Source Projects to Contribute To:</strong></p>
+                        <ul>
+                            <li>ROS navigation stack</li>
+                            <li>PyBullet physics simulation</li>
+                            <li>OpenCV computer vision library</li>
+                            <li>TensorFlow/PyTorch robotics extensions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rainbow-card red">
+                        <h3><i class="fas fa-flag-checkered"></i> Congratulations! 🎉</h3>
+                        <p>You've reached the end of the Physical AI Handbook! You now have:</p>
+                        <ul>
+                            <li>A comprehensive understanding of Physical AI concepts</li>
+                            <li>Practical knowledge through code examples</li>
+                            <li>Resources for further learning</li>
+                            <li>Project ideas to apply your knowledge</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-size: 1.2rem; text-align: center;">
+                            <strong>The journey of learning Physical AI never truly ends. Keep exploring, building, and innovating! 🚀</strong>
+                        </p>
+                    </div>
+                `
+            }
+        ];
+
+        // Current chapter index
+        let currentChapter = 0;
+        let bookmarks = JSON.parse(localStorage.getItem('physicalAIBookmarks')) || [];
+        let fontSize = 1.0;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadChapter(currentChapter);
+            updateProgress();
+            updateBookmarksList();
+            
+            // Event listeners
+            document.getElementById('searchButton').addEventListener('click', searchContent);
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') searchContent();
+            });
+            
+            document.getElementById('bookmarkBtn').addEventListener('click', toggleBookmark);
+            document.getElementById('bookmarksButton').addEventListener('click', openBookmarksPanel);
+            
+            document.getElementById('themeSelector').addEventListener('change', changeTheme);
+            
+            document.getElementById('fontSizeSmaller').addEventListener('click', () => adjustFontSize(-0.1));
+            document.getElementById('fontSizeReset').addEventListener('click', () => adjustFontSize(0));
+            document.getElementById('fontSizeLarger').addEventListener('click', () => adjustFontSize(0.1));
+            
+            // Set initial theme
+            const savedTheme = localStorage.getItem('physicalAITheme') || 'default';
+            document.getElementById('themeSelector').value = savedTheme;
+            changeTheme({target: {value: savedTheme}});
+        });
+
+        // Load chapter function
+        function loadChapter(index) {
+            if (index >= 0 && index < chapters.length) {
+                currentChapter = index;
+                document.getElementById('content').innerHTML = chapters[index].content;
+                
+                // Update navigation buttons
+                document.getElementById('prevBtn').disabled = index === 0;
+                document.getElementById('nextBtn').disabled = index === chapters.length - 1;
+                
+                // Update active link in navigation
+                document.querySelectorAll('nav a').forEach((link, i) => {
+                    link.classList.toggle('active', i === index);
+                });
+                
+                // Update progress
+                updateProgress();
+                
+                // Check if current chapter is bookmarked
+                updateBookmarkButton();
+                
+                // Smooth scroll to top
+                document.querySelector('main').scrollTop = 0;
+            }
+        }
+
+        // Navigation functions
+        function nextChapter() {
+            if (currentChapter < chapters.length - 1) {
+                loadChapter(currentChapter + 1);
+            }
+        }
+
+        function prevChapter() {
+            if (currentChapter > 0) {
+                loadChapter(currentChapter - 1);
+            }
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progress = ((currentChapter + 1) / chapters.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('progressText').textContent = `Progress: ${Math.round(progress)}%`;
+        }
+
+        // Search functionality
+        function searchContent() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (!searchTerm.trim()) return;
+            
+            // Highlight search results
+            const content = document.getElementById('content');
+            const text = content.textContent.toLowerCase();
+            const html = content.innerHTML;
+            
+            if (text.includes(searchTerm)) {
+                // Simple highlight - in a real app, you'd implement more sophisticated search
+                alert(`Found "${searchTerm}" in the current chapter!`);
+                // Scroll to first occurrence
+                const regex = new RegExp(searchTerm, 'gi');
+                const highlighted = html.replace(regex, match => `<span style="background-color: yellow; color: black;">${match}</span>`);
+                content.innerHTML = highlighted;
+            } else {
+                alert(`"${searchTerm}" not found in current chapter. Try another search term.`);
+            }
+        }
+
+        // Bookmark functionality
+        function toggleBookmark() {
+            const chapter = chapters[currentChapter];
+            const bookmarkIndex = bookmarks.findIndex(b => b.chapterIndex === currentChapter);
+            
+            if (bookmarkIndex === -1) {
+                // Add bookmark
+                bookmarks.push({
+                    chapterIndex: currentChapter,
+                    title: chapter.title,
+                    date: new Date().toLocaleDateString()
+                });
+                alert(`Bookmarked: ${chapter.title}`);
+            } else {
+                // Remove bookmark
+                bookmarks.splice(bookmarkIndex, 1);
+                alert(`Removed bookmark: ${chapter.title}`);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('physicalAIBookmarks', JSON.stringify(bookmarks));
+            updateBookmarkButton();
+            updateBookmarksList();
+        }
+
+        function updateBookmarkButton() {
+            const isBookmarked = bookmarks.some(b => b.chapterIndex === currentChapter);
+            const btn = document.getElementById('bookmarkBtn');
+            btn.innerHTML = isBookmarked ? 
+                '<i class="fas fa-bookmark"></i> Remove Bookmark' : 
+                '<i class="fas fa-bookmark"></i> Bookmark';
+            btn.style.background = isBookmarked ? 
+                'linear-gradient(90deg, var(--rainbow-1), var(--rainbow-2))' : 
+                'linear-gradient(90deg, var(--rainbow-4), var(--rainbow-5))';
+        }
+
+        function openBookmarksPanel() {
+            document.getElementById('bookmarksPanel').style.display = 'block';
+            document.getElementById('bookmarksOverlay').style.display = 'block';
+            updateBookmarksList();
+        }
+
+        function closeBookmarksPanel() {
+            document.getElementById('bookmarksPanel').style.display = 'none';
+            document.getElementById('bookmarksOverlay').style.display = 'none';
+        }
+
+        function updateBookmarksList() {
+            const bookmarksList = document.getElementById('bookmarksList');
+            
+            if (bookmarks.length === 0) {
+                bookmarksList.innerHTML = '<p style="text-align: center; padding: 20px; color: var(--rainbow-6);">No bookmarks yet</p>';
+                return;
+            }
+            
+            let html = '';
+            bookmarks.forEach((bookmark, index) => {
+                html += `
+                    <div class="bookmark-item">
+                        <div class="bookmark-content">
+                            <div class="bookmark-title">${bookmark.title}</div>
+                            <div class="bookmark-chapter">Bookmarked on ${bookmark.date}</div>
+                        </div>
+                        <div>
+                            <button class="control-btn" onclick="loadChapter(${bookmark.chapterIndex}); closeBookmarksPanel()" style="padding: 5px 10px; font-size: 0.9rem;">
+                                <i class="fas fa-external-link-alt"></i> Go
+                            </button>
+                            <button class="remove-bookmark" onclick="removeBookmark(${index})">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            bookmarksList.innerHTML = html;
+        }
+
+        function removeBookmark(index) {
+            bookmarks.splice(index, 1);
+            localStorage.setItem('physicalAIBookmarks', JSON.stringify(bookmarks));
+            updateBookmarksList();
+            updateBookmarkButton();
+        }
+
+        // Theme functionality
+        function changeTheme(e) {
+            const theme = e.target.value;
+            document.body.className = theme + '-theme';
+            localStorage.setItem('physicalAITheme', theme);
+        }
+
+        // Font size adjustment
+        function adjustFontSize(delta) {
+            if (delta === 0) {
+                fontSize = 1.0;
+            } else {
+                fontSize += delta;
+                fontSize = Math.max(0.8, Math.min(1.5, fontSize));
+            }
+            
+            document.getElementById('content').style.fontSize = `${fontSize}rem`;
+        }
+    </script>
+</body>
+</html>
